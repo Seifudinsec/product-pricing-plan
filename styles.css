@@ -1,0 +1,256 @@
+.pricing-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 200px;
+  border: 2px solid black;
+}
+
+.basic-plan {
+  order: 0;
+}
+
+.pro-plan {
+  order: 1;
+  flex-grow: 2;
+}
+
+.premium-plan {
+  order: 2;
+}
+
+
+
+:root {
+  --cream: #f7f2e8;
+  --ink: #0f0d0b;
+  --muted: #8a8278;
+  --accent: #bf5c2a;
+  --pro-bg: #0f0d0b;
+  --pro-fg: #f7f2e8;
+  --border-col: #0f0d0b;
+}
+ 
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  background-image: radial-gradient(ellipse at 60% 10%, rgba(191,92,42,0.07) 0%, transparent 55%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px 80px;
+  color: var(--ink);
+}
+ 
+/* ── H1 ── */
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+  margin-bottom: 56px;
+  color: var(--ink);
+}
+ 
+h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+ 
+/* ── CONTAINER ── */
+.pricing-container {
+  align-items: stretch;
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+}
+ 
+/* ── ALL CARDS ── */
+.pricing-card {
+  padding: 32px 26px 28px;
+  background: #fff;
+  position: relative;
+  min-height: 420px;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease;
+  cursor: default;
+}
+ 
+/* collapse double borders between cards */
+.pricing-card + .pricing-card {
+  margin-left: -2px;
+}
+ 
+.pricing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.13);
+  z-index: 5;
+}
+ 
+/* ── PLAN LABEL ── */
+.plan-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+ 
+/* ── H2 ── */
+.pricing-card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  line-height: 1;
+}
+ 
+/* ── FEATURE LIST ── */
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+ 
+.features li {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  line-height: 1.4;
+}
+ 
+.features li::before {
+  content: '→  ';
+  opacity: 0.3;
+  font-size: 11px;
+}
+ 
+/* ── PRICE ── */
+.pricing-card p {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-top: 16px;
+}
+ 
+/* hide the duplicate $9/month that's in the basic-plan HTML */
+.basic-plan p + p {
+  display: none;
+}
+ 
+.per {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  margin-bottom: 20px;
+}
+ 
+/* ── CTA BUTTON ── */
+.cta {
+  display: block;
+  text-align: center;
+  padding: 12px 0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+  transition: background 0.18s ease, color 0.18s ease;
+  margin-top: auto;
+}
+ 
+.cta:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+ 
+/* ── BASIC PLAN ── */
+.basic-plan {
+  background: var(--cream);
+}
+ 
+/* ── PRO PLAN ── */
+.pro-plan {
+  background: var(--pro-bg);
+  color: var(--pro-fg);
+}
+ 
+.pro-plan .plan-label {
+  color: var(--accent);
+  opacity: 1;
+}
+ 
+.pro-plan h2 {
+  color: var(--pro-fg);
+  font-size: 36px;
+}
+ 
+.pro-plan .features li {
+  color: rgba(247, 242, 232, 0.5);
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+ 
+.pro-plan p {
+  color: var(--pro-fg);
+}
+ 
+.pro-plan .per {
+  color: rgba(247, 242, 232, 0.4);
+}
+ 
+.pro-plan .cta {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+ 
+.pro-plan .cta:hover {
+  background: transparent;
+  color: var(--accent);
+}
+ 
+/* ── PREMIUM PLAN ── */
+.premium-plan {
+  background: #fff;
+}
+ 
+/* ── ANIMATIONS ── */
+.pricing-card {
+  animation: rise 0.5s ease backwards;
+}
+ 
+.basic-plan   { animation-delay: 0.05s; }
+.pro-plan     { animation-delay: 0.18s; }
+.premium-plan { animation-delay: 0.31s; }
+ 
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
